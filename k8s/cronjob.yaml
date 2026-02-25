@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: snack-etl-hourly
+  namespace: snack-etl
+spec:
+  schedule: "0 * * * *"
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: snack-etl
+              image: ghcr.io/mohosy/kube-snack-etl-fun:latest
+              imagePullPolicy: IfNotPresent
+              args:
+                - --run-id
+                - k8s-hourly
+                - --count
+                - "100"
+                - --seed
+                - "7"

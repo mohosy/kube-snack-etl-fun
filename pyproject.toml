@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kube-snack-etl-fun"
+version = "0.1.0"
+description = "Fun mini ETL for snack popularity with optional Kubernetes CronJob"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Mo H" }]
+dependencies = [
+  "PyYAML==6.0.2"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.5",
+  "ruff==0.11.0",
+  "black==25.1.0",
+  "mypy==1.15.0"
+]
+
+[project.scripts]
+snack-etl = "snack_etl.pipeline:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_unused_configs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+ignore_missing_imports = true
